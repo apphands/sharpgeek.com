@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Sharp Geek Studio</title>
+  <path stroke="#ffac50" stroke-width="3.5" d="M177 94H23Q6 94 6 77V23Q6 6 23 6H251Q268 6 268 23V77Q268 94 251 94H215"/>
+  <!-- Single-stroke lettering inspired by the original neon sign -->
+  <g transform="translate(2) scale(.9 1)" stroke="#fff1d5" stroke-width="7.5">
+    <path d="M45 35C45 18 24 19 24 34C24 47 45 48 45 61C45 77 23 77 23 60"/>
+    <path d="M57 23V72M57 48C57 36 75 33 75 48V72"/>
+    <path d="M87 46C87 36 104 35 104 47V72M104 52C94 54 86 55 86 64C86 75 98 75 104 66"/>
+    <path d="M116 40V72M116 50Q119 39 129 39"/>
+    <path d="M138 40V82M138 48C138 36 156 35 156 48V63C156 76 138 75 138 64"/>
+    <path d="M191 35C191 19 169 18 169 35V61C169 77 191 76 191 61V50H182M191 61V72"/>
+    <path id="e" d="M220 65C220 75 202 77 202 63V49C202 35 220 35 220 49V55H202" transform="translate(-1)"/>
+    <path d="M248 65C248 75 230 77 230 63V49C230 35 248 35 248 49V55H230"/>
+    <path d="M260 23V72M278 40L260 58M268 50L280 72"/>
+  </g>
+  <g stroke="#ffad50" stroke-width="7">
+    <path d="M80 124C113 92 58 104 39 132C21 159 92 137 72 168C60 187 4 194 22 174L34 165"/>
+    <path d="M119 108C93 146 73 185 121 132M89 127L136 116M124 129C101 166 122 164 143 125C123 165 147 150 160 131"/>
+    <path d="M184 119C177 106 151 140 161 145C173 150 194 95 200 86C164 153 184 157 208 116C192 146 210 142 224 118M215 102L217 99"/>
+    <path d="M239 109C224 106 210 142 228 134C239 129 244 110 237 115Q239 128 258 113M83 185Q146 154 228 154"/>
+  </g>
+</svg>
