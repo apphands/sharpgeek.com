@@ -39,9 +39,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/MidnightSolitaire.data?v=169412a7c535",
+        dataUrl: buildUrl + "/MidnightSolitaire.data?v=8d50d2b4c043",
         frameworkUrl: buildUrl + "/MidnightSolitaire.framework.js?v=9c8ee26ef36e",
-        codeUrl: buildUrl + "/MidnightSolitaire.wasm?v=6692e4597dd2",
+        codeUrl: buildUrl + "/MidnightSolitaire.wasm?v=cfdeb126dd2f",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Sharp Geek Studio",
         productName: "Midnight Solitaire",
@@ -52,7 +52,7 @@
       };
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/MidnightSolitaire.loader.js?v=1799856a577c";
+      script.src = buildUrl + "/MidnightSolitaire.loader.js?v=46c238f35ac4";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           document.querySelector("#bar-fill").style.width = 100 * progress + "%";
