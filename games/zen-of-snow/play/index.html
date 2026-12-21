@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Zen of Snow</title>
+<style>
+html,body,canvas { margin:0; width:100%; height:100%; overflow:hidden; background:#101928 }
+canvas { display:block; touch-action:none; outline:none }
+output { position:fixed; inset:0; display:grid; place-items:center; color:white; font:16px system-ui; pointer-events:none }
+button {position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:38px;height:38px;border:none;border-radius:50%;background:#0006;color:white;opacity:.55;cursor:pointer}
+button:hover,button:focus-visible {opacity:1}
+@media (max-width: 520px) and (orientation:portrait) {
+  button {bottom:calc(25vw + env(safe-area-inset-bottom))}
+}
+</style></head><body>
+<canvas id="unity-canvas" tabindex="0" aria-label="Zen of Snow. Drag back and forth to shake. Tap for controls."></canvas>
+<output>Loading Zen of Snow…</output>
+<button hidden aria-label="Full screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+<script src="Build/Local.loader.js?v=02cf3fc999ac"></script>
+<script>
+const canvas = document.querySelector('canvas');
+const progress = document.querySelector('output');
+const fullscreen = document.querySelector('button');
+fullscreen.onclick = async () => {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+  canvas.focus();
+};
+document.onfullscreenchange = () => fullscreen.setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Full screen');
+let failed = false;
+function fail(error) {
+  failed = true;
+  progress.textContent = 'Could not load Zen of Snow. Please reload.';
+  console.error(error);
+}
+async function download(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Error('Download failed: '+url);
+  return response;
+}
+async function loadGame() {
+  if (!window.DecompressionStream || !WebAssembly.compileStreaming) {
+    progress.textContent = 'Please open Zen of Snow in a browser with streaming decompression and WebAssembly support.';
+    return;
+  }
+  let loaded = 0, unityProgress = 0;
+  function update() {
+    if (failed) return;
+    const pct = Math.floor(65*loaded/78044913 + 35*unityProgress);
+    progress.textContent = pct >= 98 ? 'Starting Zen of Snow…' : 'Loading Zen of Snow… '+pct+'%';
+  }
+  async function readScene() {
+    // Use the browser's contiguous buffer directly as Unity's file backing.
+    const response = await download('Build/scene.bin?v=05c3e76c4244');
+    const data = new Uint8Array(await response.arrayBuffer());
+    if (data.length !== 78044913) throw Error('Incomplete scene');
+    loaded = data.length;
+    update();
+    return data;
+  }
+  async function compile() {
+    const response = await download('Build/code.bin?v=7cbefba4c412');
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    return WebAssembly.compileStreaming(new Response(stream,{headers:{'Content-Type':'application/wasm'}}));
+  }
+  let code = compile(), scene = readScene();
+  code.catch(fail);
+  scene.catch(fail);
+  await createUnityInstance(canvas, {
+    dataUrl:'Build/Local.data?v=755a51f68aec', frameworkUrl:'Build/Local.framework.js?v=9ff6949209e9', codeUrl:'Build/code.bin?v=7cbefba4c412',
+    streamingAssetsUrl:'StreamingAssets', companyName:'Sharp Geek',
+    productName:'Zen of Snow', productVersion:'local',
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1,2),
+    instantiateWasm(imports,ready) {
+      code.then(async module => { code = null; ready(await WebAssembly.instantiate(module,imports),module); }).catch(fail);
+      return {};
+    },
+    preRun:[module => {
+      module.addRunDependency('snowScene');
+      scene.then(data=>{
+        scene = null;
+        module.FS_createDataFile('data.unity3d',null,data,true,true,true);
+        module.removeRunDependency('snowScene');
+      }).catch(fail);
+    }]
+  }, fraction => { unityProgress = fraction; update(); });
+  progress.remove();
+  fullscreen.hidden = !document.fullscreenEnabled || window !== window.top;
+  canvas.focus();
+}
+loadGame().catch(fail);
+</script></body></html>

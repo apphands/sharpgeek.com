@@ -140,10 +140,16 @@ a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
   border-radius: 1rem;
   overflow: hidden;
 }
-.snow div { padding: 2rem; }
+.snow > div { padding: 2rem; }
+.snow .actions { margin: 1.25rem auto 1rem; }
+@media (min-width: 761px) and (max-width: 920px) {
+  .snow > div:first-of-type { padding-inline: 1rem; }
+  .snow .actions { gap: .5rem; }
+  .snow .game-details { gap: .35rem; }
+}
 .snow h3 { margin: 0; }
 .snow p { max-width: 32ch; margin: 1rem auto; }
-.snow a { color: var(--amber); }
+.snow a:not(.game-details) { color: var(--amber); }
 .snow .since { margin-top: .4rem; }
 .since, .rating, .reviews figcaption { font-size: .9rem; color: #c3ccdc; }
 .rating strong { color: var(--amber); font-size: 1.25rem; font-weight: 600; }
@@ -216,6 +222,9 @@ footer {
   color: #b8d8ed;
 }
 .subtitle.woods-subtitle { color: #c4d9ae; }
+.detail .snow-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.detail .snow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.snow-actions a { color: var(--amber); }
 .detail h2 { margin-top: 2rem; }
 
 @media (max-width: 760px) {
@@ -225,7 +234,7 @@ footer {
   .feature .screens { width: min(100%, 25rem); margin: auto; }
   .detail .screens { grid-template-columns: repeat(2, 1fr); }
   .intro img { width: 8rem; }
-  .snow, .reviews { grid-template-columns: 1fr; }
+  .snow, .reviews, .detail .snow-scenes { grid-template-columns: 1fr; }
   .copy :is(h2, h3), .snow h3 { font-size: clamp(2rem, 9vw, 3.5rem); }
   .copy .subtitle + p { max-width: 24rem; font-size: 1rem; }
   .actions { margin-top: 1.5rem; }
@@ -281,6 +290,34 @@ footer {
   box-shadow: 0 18px 65px #000a, 0 2px 10px #0007;
   overflow: hidden;
   resize: both;
+}
+.game-window[aria-label="Zen of Snow"] {
+  container: snow-player / size;
+  top: 4dvh;
+  height: min(92dvh, 56rem);
+  /* Reserve the title bar and keep the initial canvas tall enough for the settings panel. */
+  width: min(34rem, 47vw, (92dvh - 46px) / 1.55);
+}
+@media (max-width: 760px) {
+  .game-window[aria-label="Zen of Snow"] {
+    top: auto;
+    height: min(88dvh, 46px + 158vw);
+    width: min(96vw, (88dvh - 46px) / 1.55);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .game-window[aria-label="Zen of Snow"] {
+    width: min(96vw, 34rem);
+  }
+}
+/* Leave room for the rabbit button in a narrow snow globe. */
+@container snow-player (max-width: 520px) and (max-aspect-ratio: 1/1) {
+  .screen-control {
+    right: max(1cqw, env(safe-area-inset-right));
+    bottom: max(21cqw, env(safe-area-inset-bottom));
+    width: clamp(2rem, 10cqw, 2.75rem);
+    height: clamp(2rem, 10cqw, 2.75rem);
+  }
 }
 .game-window iframe { width: 100%; height: 100%; border: 0; }
 .game-bar {
