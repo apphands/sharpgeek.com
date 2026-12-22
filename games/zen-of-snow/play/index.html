@@ -47,14 +47,14 @@ async function loadGame() {
   let loaded = 0, unityProgress = 0;
   function update() {
     if (failed) return;
-    const pct = Math.floor(65*loaded/78044913 + 35*unityProgress);
+    const pct = Math.floor(65*loaded/78044920 + 35*unityProgress);
     progress.textContent = pct >= 98 ? 'Starting Zen of Snow…' : 'Loading Zen of Snow… '+pct+'%';
   }
   async function readScene() {
     // Use the browser's contiguous buffer directly as Unity's file backing.
-    const response = await download('Build/scene.bin?v=05c3e76c4244');
+    const response = await download('Build/scene.bin?v=0d4c131a2798');
     const data = new Uint8Array(await response.arrayBuffer());
-    if (data.length !== 78044913) throw Error('Incomplete scene');
+    if (data.length !== 78044920) throw Error('Incomplete scene');
     loaded = data.length;
     update();
     return data;
@@ -68,7 +68,7 @@ async function loadGame() {
   code.catch(fail);
   scene.catch(fail);
   await createUnityInstance(canvas, {
-    dataUrl:'Build/Local.data?v=755a51f68aec', frameworkUrl:'Build/Local.framework.js?v=9ff6949209e9', codeUrl:'Build/code.bin?v=7cbefba4c412',
+    dataUrl:'Build/Local.data?v=8d1c0f50758f', frameworkUrl:'Build/Local.framework.js?v=9ff6949209e9', codeUrl:'Build/code.bin?v=7cbefba4c412',
     streamingAssetsUrl:'StreamingAssets', companyName:'Sharp Geek',
     productName:'Zen of Snow', productVersion:'local',
     devicePixelRatio: Math.min(window.devicePixelRatio || 1,2),
