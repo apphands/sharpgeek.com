@@ -243,11 +243,12 @@ footer {
   .birds .copy { grid-row: 1; }
 }
 .screens.solitaire { position: relative; grid-template-columns: 1fr; justify-items: center; }
-.screen-control {
+.game-bar .expand-game { display: grid; place-items: center; }
+.exit-game-view {
   position: absolute;
   bottom: max(.75rem, env(safe-area-inset-bottom));
   right: max(.75rem, env(safe-area-inset-right));
-  display: grid;
+  display: none;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
@@ -257,8 +258,7 @@ footer {
   border-radius: .55rem;
   cursor: pointer;
 }
-.screen-control:is(:hover, :focus-visible) { background: #333e; color: white; }
-.exit-game-view, .game-window:is(:fullscreen, .expanded) .expand-game { display: none; }
+.exit-game-view:is(:hover, :focus-visible) { background: #333e; color: white; }
 .game-window:is(:fullscreen, .expanded) .exit-game-view { display: grid; }
 .detail .solitaire img {
   width: min(100%, 40dvh);
@@ -347,12 +347,6 @@ footer {
   cursor: pointer;
 }
 .game-bar button:hover { background: #ffffff20; }
-.game-window.collapsed {
-  min-height: 0;
-  height: 46px !important;
-  resize: none;
-}
-.collapsed .screen-control { display: none; }
 body:has(.game-window.expanded) { overflow: hidden; }
 .game-window:is(:fullscreen, .expanded) {
   inset: 0 !important;

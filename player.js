@@ -6,12 +6,14 @@ function addFullscreen(game, frame) {
     button.title = label;
     button.setAttribute('aria-label', label);
     button.innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-    game.append(button);
     return button;
   }
 
   const expand = control('Full screen', 'expand-game', 'M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6');
   const exit = control('Exit full screen', 'exit-game-view', 'M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6');
+
+  game.querySelector('.close').before(expand);
+  game.append(exit);
 
   expand.addEventListener('click', async () => {
     try {
@@ -41,7 +43,6 @@ function syncButtons() {
 function openGame(button) {
   const title = button.dataset.title;
   if (player?.getAttribute('aria-label') === title) {
-    if (player.classList.contains('collapsed')) player.querySelector('.minimize').click();
     player.querySelector('iframe').focus({ preventScroll: true });
     return;
   }
@@ -53,7 +54,6 @@ function openGame(button) {
   panel.setAttribute('aria-label', title);
   panel.innerHTML = `<div class="game-bar">
     <span></span>
-    <button class="minimize" aria-label="Minimize game">−</button>
     <button class="close" aria-label="Close game">×</button>
   </div>`;
   const bar = panel.querySelector('.game-bar');
@@ -68,14 +68,6 @@ function openGame(button) {
   player = panel;
   syncButtons();
   frame.focus({ preventScroll: true });
-
-  const minimize = bar.querySelector('.minimize');
-  minimize.onclick = () => {
-    const small = panel.classList.toggle('collapsed');
-    minimize.textContent = small ? '□' : '−';
-    minimize.setAttribute('aria-label', small ? 'Restore game' : 'Minimize game');
-    frame.inert = small;
-  };
 
   function move(x, y) {
     panel.style.left = Math.max(0, Math.min(x, innerWidth - panel.offsetWidth)) + 'px';
