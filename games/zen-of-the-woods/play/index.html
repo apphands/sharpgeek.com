@@ -65,12 +65,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/ZenOfTheWoodsWeb.loader.js";
+      var loaderUrl = buildUrl + "/ZenOfTheWoodsWeb.loader.js?v=71cb04168b34";
       var config = {
         arguments: [],
         dataUrl: buildUrl + "/ZenOfTheWoodsWeb.data",
-        frameworkUrl: buildUrl + "/ZenOfTheWoodsWeb.framework.js",
-        codeUrl: buildUrl + "/ZenOfTheWoodsWeb.wasm",
+        frameworkUrl: buildUrl + "/ZenOfTheWoodsWeb.framework.js?v=a2b36c763da4",
+        codeUrl: buildUrl + "/ZenOfTheWoodsWeb.wasm?v=2977d855c631",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -135,7 +135,7 @@
         let completed = 0;
         try {
           const parts = await Promise.all([0, 1, 2, 3].map(async i => {
-            const response = await fetch(config.dataUrl + "." + i);
+            const response = await fetch(config.dataUrl + "." + i + "?v=028b836d62d4");
             if (!response.ok) throw new Error("Game download failed: " + response.status);
             const part = await response.blob();
             progressBarFull.style.width = (++completed * 18) + "%";
