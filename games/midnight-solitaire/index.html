@@ -37,11 +37,12 @@
       }
 
       var buildUrl = "Build";
+      var dataVersion = "?v=fa5c4c230361";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/MidnightSolitaire.data?v=6b80c629e7ef",
-        frameworkUrl: buildUrl + "/MidnightSolitaire.framework.js?v=641f122a1db7",
-        codeUrl: buildUrl + "/MidnightSolitaire.wasm?v=0001786ec971",
+        dataUrl: buildUrl + "/MidnightSolitaire.data",
+        frameworkUrl: buildUrl + "/MidnightSolitaire.framework.js?v=b5ff815beb89",
+        codeUrl: buildUrl + "/MidnightSolitaire.wasm?v=4188399c9430",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Sharp Geek Studio",
         productName: "Midnight Solitaire",
@@ -52,15 +53,33 @@
       };
 
       var script = document.createElement("script");
-      script.src = buildUrl + "/MidnightSolitaire.loader.js?v=962f9bd10c36";
-      script.onload = function () {
+      script.src = buildUrl + "/MidnightSolitaire.loader.js?v=c9d28d265d76";
+      script.onload = async function () {
+        // Reassemble the two data files served by GitHub Pages.
+        var bar = document.querySelector("#bar-fill");
+        var completed = 0;
+        try {
+          var parts = await Promise.all([0, 1].map(async function (part) {
+            var response = await fetch(config.dataUrl + "." + part + dataVersion);
+            if (!response.ok) throw new Error("Game download failed: " + response.status);
+            var blob = await response.blob();
+            bar.style.width = (++completed * 35) + "%";
+            return blob;
+          }));
+          config.dataUrl = URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
+        } catch (error) {
+          unityShowBanner(error.message + ". Please close and reopen the game.", "error");
+          return;
+        }
         createUnityInstance(canvas, config, function (progress) {
-          document.querySelector("#bar-fill").style.width = 100 * progress + "%";
+          bar.style.width = (70 + 30 * progress) + "%";
         }).then(function () {
           document.querySelector("#loading").style.display = "none";
           canvas.focus();
         }).catch(function (message) {
           alert(message);
+        }).finally(function () {
+          URL.revokeObjectURL(config.dataUrl);
         });
       };
       document.body.appendChild(script);
