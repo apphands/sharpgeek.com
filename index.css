@@ -360,3 +360,13 @@ body:has(.game-window.expanded) { overflow: hidden; }
 @media (max-width: 760px) {
   .game-window { top: auto; bottom: 8px; right: 2vw; width: 96vw; height: 58dvh; }
 }
+
+/* Screenshots in their native browser aspect ratios. */
+.screens.featured-capture { grid-template-columns: minmax(0, 1fr); }
+.detail .screens.capture-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.screens.featured-capture img, .screens.capture-pair img { height: auto; }
+.detail .midnight-captures { justify-items: center; }
+.detail .midnight-captures img { max-width: 19rem; }
