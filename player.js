@@ -119,7 +119,7 @@ async function navigate(url, push) {
       const response = await fetch(url);
       if (!response.ok) throw new Error();
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      if (!doc.querySelector('[data-game]') || !doc.querySelector('footer')) throw new Error();
+      if (!['header', 'main', 'footer'].every(tag => doc.body.querySelector(':scope > ' + tag))) throw new Error();
       rememberPage(doc, url.pathname);
     } catch {
       if (id === navigation && confirm('Could not load this page. Leave the game and retry?')) location.assign(url.href);
@@ -142,10 +142,12 @@ async function navigate(url, push) {
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-game]');
   if (button) return openGame(button);
-  const link = event.target.closest('a.game-details, body.detail > header a');
+  const link = event.target.closest('a[data-site-link], a.game-details, body.detail > header a');
   if (!link || !player || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin) return;
   event.preventDefault();
-  navigate(new URL(link.href), true);
+  navigate(url, true);
 });
 window.addEventListener('popstate', () => navigate(new URL(location.href), false));
