@@ -180,17 +180,6 @@ a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 }
 .midnight .label span { font-size: 1.5rem; line-height: 1; }
 .midnight .solitaire img { max-width: 17rem; }
-.birds {
-  margin-top: 2rem;
-  background: radial-gradient(ellipse at 28% 45%, #384d57, #171e24);
-}
-.birds .label { justify-content: center; }
-.birds img {
-  width: min(100%, 13rem);
-  margin: auto;
-  box-shadow: 0 8px 30px #0006;
-  border-radius: .8rem;
-}
 figcaption { margin-top: 1rem; font-size: 1.2rem; color: var(--paper); }
 footer {
   display: flex;
@@ -239,7 +228,6 @@ footer {
   .actions { margin-top: 1.5rem; }
   .gallery { margin: 2.5rem auto; }
   .gallery h2 { font-size: 1.85rem; gap: 1rem; }
-  .birds .copy { grid-row: 1; }
 }
 .screens.solitaire { position: relative; grid-template-columns: 1fr; justify-items: center; }
 .game-bar .expand-game { display: grid; place-items: center; }
@@ -421,7 +409,6 @@ body:has(.game-window.expanded) { overflow: hidden; }
 .devlog-article > .devlog-meta { margin-bottom: .65rem; }
 .devlog-figure { margin-block: 1.75rem; }
 .devlog-figure img { border-radius: .85rem; border: 1px solid var(--line); }
-.devlog-figure-portrait img { width: min(100%, 15rem); }
 .devlog-figure figcaption { margin-top: .5rem; color: inherit; font-size: .875rem; }
 .devlog-article > p:not(.devlog-meta, .devlog-author) {
   max-width: 65ch;
