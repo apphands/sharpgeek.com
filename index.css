@@ -476,3 +476,42 @@ body:has(.game-window.expanded) { overflow: hidden; }
   .devlog-card-image { min-height: 0; aspect-ratio: 2.35; }
   .devlog-card > div:last-child { padding: 1rem; }
 }
+
+/* A page of the game's field journal: ivory paper, green ink and Bitter (SIL Open Font License, fonts/Bitter-OFL.txt). */
+@font-face { font-family: Bitter; font-weight: 500; font-display: swap; src: url(fonts/bitter-medium.woff) format("woff"); }
+@font-face { font-family: Bitter; font-weight: 700; font-display: swap; src: url(fonts/bitter-bold.woff) format("woff"); }
+.field-guide {
+  margin-block: 3rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: radial-gradient(ellipse at 50% 40%, #fbf6e8, #f3ebd3);
+  border: .6rem solid #535a37;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 1.5rem #6b5a2a40, 0 14px 34px #0007;
+  color: #2c3222;
+  font: 500 .95rem/1.5 Bitter, Georgia, serif;
+}
+.field-guide :is(h2, h3) { margin: 0; color: #0c140a; font-family: inherit; font-weight: 700; letter-spacing: -.01em; }
+.field-guide h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); }
+.field-guide h3 { font-size: 1.4rem; line-height: 1.2; }
+.field-guide p { margin: .75rem 0 0; font-size: inherit; }
+.field-guide-head { display: grid; grid-template-columns: 1fr minmax(0, 19rem); align-items: center; gap: 2rem; }
+.field-guide-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.5rem; border-top: 1px solid #0c140a8c; }
+.field-guide article { padding: 1.25rem 1.25rem 0; }
+.field-guide article:first-child { padding-left: 0; }
+.field-guide article:last-child { padding-right: 0; }
+.field-guide article + article { border-left: 1px solid #0c140a38; }
+.field-guide-plate { display: grid; place-items: center; height: 11rem; margin-bottom: 1rem; }
+.field-guide-plate img { width: auto; max-height: 11rem; filter: drop-shadow(0 6px 5px #3a2f1238); }
+.field-guide .field-guide-sort { margin-top: .15rem; font-style: italic; }
+.field-guide dl { margin: .85rem 0 0; }
+.field-guide dl div { padding: .5rem 0; border-top: 1px solid #0c140a38; }
+.field-guide dt { color: #3a582a; font-weight: 700; font-size: .85rem; }
+.field-guide dd { margin: 0; }
+.field-guide dl + p { margin-top: 0; padding-top: .75rem; border-top: 1px solid #0c140a38; }
+@media (max-width: 760px) {
+  .field-guide-head, .field-guide-entries { grid-template-columns: 1fr; gap: 1rem; }
+  .field-guide-entries { gap: 0; }
+  .field-guide article, .field-guide article:is(:first-child, :last-child) { padding: 1.5rem 0; }
+  .field-guide article:last-child { padding-bottom: 0; }
+  .field-guide article + article { border-left: 0; border-top: 1px solid #0c140a8c; }
+}
