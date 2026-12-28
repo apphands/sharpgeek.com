@@ -7,41 +7,30 @@
   <link rel="stylesheet" href="../../index.css?v=26">
   <script src="../../player.js?v=12" defer></script>
 </head>
-<body class="detail">
-  <header><a href="../../">← Sharp Geek Studio</a></header>
+<body class="detail woods">
+  <header>
+    <a href="../../"><svg width="32" height="34" viewBox="0 0 32 34" fill="currentColor" aria-hidden="true">
+      <path d="M17 1 9 14h4L6 24h9v6h4v-6h9l-7-10h4Z M6 12 0 23h3l-3 5h12v-2H3l5-8Z"/>
+    </svg>Sharp Geek Studio</a>
+    <nav aria-label="Game sections">
+      <a href="#suggested-trails">Trails</a>
+      <a href="#trail-numbers">Trail picker</a>
+      <a href="#field-guide">Field guide</a>
+    </nav>
+  </header>
   <main>
-    <h1>Zen of the Woods</h1>
-    <p class="subtitle woods-subtitle">Birdwatching and Hiking Simulator</p>
-    <p>Walk quiet trails, spot birds through your binoculars, and fill your backpack with the little things you find along the way. There are 99,999 unique trails to explore and share.</p>
-    <button type="button" class="button" data-title="Zen of the Woods" data-game="play/?v=c8e0d62dc2de">Play in Browser</button>
-    <div class="screens featured-capture" id="game">
-      <img src="../../images/web/woods-pond.webp" width="1261" height="871" alt="Sunbeams falling across a pond and a wooden bench at the end of Sunlit Hollow Ramble">
-    </div>
-    <div class="seed-heading">
-      <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M24 19 40 27v11L24 46 8 38V27ZM8 27l16 8 16-8M24 35v11"/>
-        <path d="M24 27V12M24 15C24 8 18 4 10 4c0 7 5 11 14 11ZM24 12c0-5 5-9 13-9 0 6-5 10-13 9Z"/>
-        <path stroke-width="3.2" d="M13 35.5v0M19 41.5v0M32 37.5v0"/>
-      </svg>
-      <h2 id="trail-numbers">What the trail number means</h2>
-    </div>
-    <p>Each trail number, from <strong>00001</strong> to <strong>99999</strong>, is a random seed the game uses to generate a walk. In the same version of the game, the same number gives you the same route, terrain, distance, and things to find along the way.</p>
-    <p>Enter a number in the trail picker to return to a favorite walk, or give the number to a friend so they can explore it too. Try <strong>00001</strong> for Hazy Ascent Walk, the 1 km starting trail.</p>
-    <form class="trail-share" action="/games/zen-of-the-woods/play/" method="get">
-      <div class="trail-share-fields">
-        <label>Trail number <input inputmode="numeric" name="trail" maxlength="5" pattern="0*[1-9][0-9]*" required></label>
-        <label>Distance from start in metres (optional) <input inputmode="decimal" name="distance" maxlength="16" pattern="[0-9]+([.][0-9]+)?"></label>
-      </div>
-      <p>Leave the distance blank to start at the trailhead. Shared walks keep your saved trail progress separate.</p>
-      <div class="trail-share-actions">
-        <button class="button" type="submit">Open trail</button>
-        <button class="game-details" type="button" data-copy-trail="/games/zen-of-the-woods/trail/">Copy trail link</button>
-      </div>
-      <p class="trail-share-result" role="status"><span></span><a hidden></a></p>
-    </form>
+    <link rel="stylesheet" href="/games/zen-of-the-woods/woods.css">
+    <section class="vista" id="game">
+      <img src="../../images/web/woods-pond.webp" fetchpriority="high" alt="Sunbeams falling across a pond and a wooden bench at the end of Sunlit Hollow Ramble">
+      <p class="kicker">Birdwatching &amp; hiking simulator</p>
+      <h1>Zen <em>of the</em><br>Woods</h1>
+      <p>Walk quiet trails, spot birds through your binoculars, and collect little treasures along the way.</p>
+      <button type="button" class="button" data-title="Zen of the Woods" data-game="play/?v=c8e0d62dc2de">Play in Browser</button>
+      <a href="#suggested-trails">Explore trails ↓</a>
+    </section>
     <section class="suggested-trails" aria-labelledby="suggested-trails">
       <h2 id="suggested-trails">Trails to try</h2>
-      <p>Four short walks to start with. Each opens in your browser, or you can enter its number in the game.</p>
+      <p>Start with one of these four short walks or pick your own from 99,999 trails.</p>
       <div class="suggested-trails-list">
         <article>
           <img loading="lazy" src="../../images/web/trail-00048.webp" width="880" height="608" alt="Sunbeams over a grassy woodland path">
@@ -73,6 +62,29 @@
         </article>
       </div>
     </section>
+    <div class="seed-heading">
+      <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 19 40 27v11L24 46 8 38V27ZM8 27l16 8 16-8M24 35v11"/>
+        <path d="M24 27V12M24 15C24 8 18 4 10 4c0 7 5 11 14 11ZM24 12c0-5 5-9 13-9 0 6-5 10-13 9Z"/>
+        <path stroke-width="3.2" d="M13 35.5v0M19 41.5v0M32 37.5v0"/>
+      </svg>
+      <h2 id="trail-numbers">Trail picker</h2>
+    </div>
+    <p>Each trail number, from <strong>00001</strong> to <strong>99999</strong>, is a random seed the game uses to generate a walk. In the same version of the game, the same number gives you the same route, terrain, distance, and things to find along the way.</p>
+    <p>Enter a number in the trail picker to return to a favorite walk, or give the number to a friend so they can explore it too. Try <strong>00001</strong> for Hazy Ascent Walk, the 1 km starting trail.</p>
+    <form class="trail-share" action="/games/zen-of-the-woods/play/" method="get">
+      <div class="trail-share-fields">
+        <label>Trail number <input inputmode="numeric" name="trail" maxlength="5" pattern="0*[1-9][0-9]*" required></label>
+        <label>Distance from start in metres (optional) <input inputmode="decimal" name="distance" maxlength="16" pattern="[0-9]+([.][0-9]+)?"></label>
+      </div>
+      <p>Leave the distance blank to start at the trailhead. Shared walks keep your saved trail progress separate.</p>
+      <div class="trail-share-actions">
+        <button class="button" type="submit">Open trail</button>
+        <button class="game-details" type="button" data-copy-trail="/games/zen-of-the-woods/trail/">Copy trail link</button>
+      </div>
+      <p class="trail-share-result" role="status"><span></span><a hidden></a></p>
+    </form>
+    <h2>Inside the game</h2>
     <div class="screens capture-pair">
       <img loading="lazy" src="../../images/web/woods-choose-trail.webp" width="692" height="870" alt="The Choose a trail page, with numbered trails and short, medium, and long random walks">
       <img loading="lazy" src="../../images/web/woods-guide-book.webp" width="692" height="870" alt="The How to Play book, with a pen sketch of the trail arrow">
