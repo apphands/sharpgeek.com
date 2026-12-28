@@ -442,6 +442,19 @@ body:has(.game-window.expanded) { overflow: hidden; }
   text-decoration: none;
 }
 .devlog-filter a[aria-current] { background: var(--amber); border-color: var(--amber); color: #211506; }
+.status { margin-top: 1.25rem; font-size: .9rem; color: #c4d9ae; }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  margin-right: .55rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.whats-new ul { max-width: 60ch; margin: 1rem 0 0; padding: 0; list-style: none; }
+.whats-new li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.whats-new time { color: var(--amber); font-size: .875rem; line-height: 1.75; }
 .game-devlog .devlog-list { margin-top: 1rem; }
 .detail .devlog-card p { margin: 0; font-size: 1rem; }
 .detail .devlog-card .devlog-meta { font-size: .875rem; }
@@ -459,7 +472,7 @@ body:has(.game-window.expanded) { overflow: hidden; }
 
 @media (max-width: 600px) {
   .studio-nav { position: static; align-self: flex-end; }
-  .devlog-card { grid-template-columns: 1fr; gap: 0; }
+  .devlog-card, .whats-new li { grid-template-columns: 1fr; gap: 0; }
   .devlog-card-image { min-height: 0; aspect-ratio: 2.35; }
   .devlog-card > div:last-child { padding: 1rem; }
 }

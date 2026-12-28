@@ -155,11 +155,24 @@ async function fillGameDevlog() {
   section.hidden = false;
 }
 
-function showDevlog() {
+// The home page's "Updated" dates are the newest What's new dates on the games' own pages.
+function fillUpdated() {
+  for (const span of document.querySelectorAll('[data-updated]:empty')) {
+    fetch(span.dataset.updated).then(async response => {
+      if (!response.ok) return;
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const newest = doc.querySelector('.whats-new time');
+      if (newest) span.textContent = ' · Updated ' + newest.textContent;
+    }).catch(() => {});
+  }
+}
+
+function refreshPage() {
   filterDevlog();
   fillGameDevlog();
+  fillUpdated();
 }
-showDevlog();
+refreshPage();
 
 // Only replace site content. Moving the iframe would restart Unity.
 const pages = new Map();
@@ -178,7 +191,7 @@ async function navigate(url, push) {
   const id = ++navigation;
   if (currentPath === url.pathname) {
     if (push && url.href !== location.href) history.pushState(null, '', url);
-    showDevlog();
+    refreshPage();
     return;
   }
   if (!pages.has(url.pathname)) {
@@ -203,7 +216,7 @@ async function navigate(url, push) {
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = page.description;
   syncButtons();
-  showDevlog();
+  refreshPage();
   if (push) window.scrollTo(0, 0);
 }
 
