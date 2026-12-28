@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zen of the Woods — Sharp Geek Studio</title>
-  <link rel="stylesheet" href="../../index.css?v=22">
-  <script src="../../player.js?v=10" defer></script>
+  <link rel="stylesheet" href="../../index.css?v=23">
+  <script src="../../player.js?v=11" defer></script>
 </head>
 <body class="detail">
   <header><a href="../../">← Sharp Geek Studio</a></header>
@@ -17,9 +17,21 @@
     <div class="screens featured-capture" id="game">
       <img src="../../images/web/woods-rocky-trail.webp" width="1100" height="907" alt="Sunlight and tall trees surrounding a rocky outcrop on Hazy Ascent Walk">
     </div>
-    <h2>What the trail number means</h2>
+    <h2 id="trail-numbers">What the trail number means</h2>
     <p>Each trail number, from <strong>00001</strong> to <strong>99999</strong>, is a seed the game uses to generate a walk. In the same version of the game, the same number gives you the same route, terrain, distance, and things to find along the way.</p>
     <p>Enter a number in the trail picker to return to a favorite walk, or give the number to a friend so they can explore it too. Try <strong>00001</strong> for Hazy Ascent Walk, the 1 km starting trail.</p>
+    <form class="trail-share" action="/games/zen-of-the-woods/play/" method="get">
+      <div class="trail-share-fields">
+        <label>Trail number <input inputmode="numeric" name="trail" maxlength="5" pattern="0*[1-9][0-9]*" required></label>
+        <label>Distance from start in metres (optional) <input inputmode="decimal" name="distance" maxlength="16" pattern="[0-9]+([.][0-9]+)?"></label>
+      </div>
+      <p>Leave the distance blank to start at the trailhead. Shared walks keep your saved trail progress separate.</p>
+      <div class="trail-share-actions">
+        <button class="button" type="submit">Open trail</button>
+        <button class="game-details" type="button" data-copy-trail="/games/zen-of-the-woods/trail/">Copy trail link</button>
+      </div>
+      <p class="trail-share-result" role="status"><span></span><a hidden></a></p>
+    </form>
     <div class="screens capture-pair">
       <img loading="lazy" src="../../images/web/woods-trail-picker.webp" width="720" height="886" alt="The trail picker with numbered trails and short, medium, and long random walks">
       <img loading="lazy" src="../../images/web/woods-how-to-play.webp" width="720" height="877" alt="The How to Play guide explaining walking and the trail arrow">
@@ -32,9 +44,12 @@
     </div>
     <h2>Your walks</h2>
     <p>Revisit your photos, see which birds you’ve spotted, and check your times on each trail. The game saves your progress on your device and works offline.</p>
-    <p><a href="/devlog/climbing-in-zen-of-the-woods/" data-site-link>A reason to climb</a></p>
     <h2>Artist’s statement</h2>
     <p>Zen of the Woods evokes an almost liminal sense of openness, a feeling of being alone in a vast, quietly living world, somewhere beyond the usual boundaries of time and obligation. There is a gentle sense of wonder, solitude, and freedom.</p>
+    <section class="game-devlog" data-devlog-tag="ZenOfTheWoods" hidden>
+      <h2>Devlog</h2>
+      <div class="devlog-list"></div>
+    </section>
   </main>
   <footer>
     <span>© Sharp Geek Studio, LLC</span>

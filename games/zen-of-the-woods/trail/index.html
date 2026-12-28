@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A trail shared from Zen of the Woods, a birdwatching and hiking simulator.">
+  <meta property="og:title" content="A trail in Zen of the Woods">
+  <meta property="og:description" content="Walk a trail shared from this birdwatching and hiking simulator.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sharpgeek.com/games/zen-of-the-woods/trail/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Shared trail — Zen of the Woods</title>
+  <link rel="stylesheet" href="../../../index.css?v=23">
+  <style>
+    .shared-trail .screens { margin-top: 2.5rem; }
+    .shared-trail .shared-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .shared-trail .shared-actions a { min-width: 11rem; }
+    .shared-trail .button.app::before { content: none; }
+    .shared-trail .note { font-size: .95rem; }
+    .shared-trail [hidden] { display: none; }
+  </style>
+  <script src="trail.js?v=1" defer></script>
+</head>
+<body class="detail">
+  <header><a href="../">← Zen of the Woods</a></header>
+  <main class="shared-trail">
+    <h1 id="name">Shared trail</h1>
+    <p id="details" class="subtitle woods-subtitle" hidden></p>
+    <p id="about" hidden></p>
+    <div id="actions" class="shared-actions" hidden>
+      <a id="app" class="button app" hidden>Get the app</a>
+      <a id="play" class="button">Play in browser</a>
+    </div>
+    <p id="app-note" class="note" hidden></p>
+    <p id="play-note" class="note" hidden>The browser version is a large download (about 190 MB) and plays best on a computer. A shared walk won’t change your saved trails.</p>
+    <noscript><p>Turn on JavaScript to see this trail.</p></noscript>
+    <div class="screens featured-capture">
+      <img src="woods.webp" width="960" height="540" alt="Heather, boulders and tall firs in Zen of the Woods">
+    </div>
+  </main>
+  <footer>
+    <span>© Sharp Geek Studio, LLC</span>
+    <a href="../../../privacy-policy.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>

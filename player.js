@@ -98,6 +98,69 @@ function openGame(button) {
   };
 }
 
+// Devlog posts are tagged by game on /devlog/ (data-tags). /devlog/#Tag shows one game's posts,
+// and each game's page lists its own.
+const tagsOf = card => card.dataset.tags.split(' ');
+let devlogCards;
+function loadDevlog() {
+  devlogCards ??= fetch('/devlog/').then(async response => {
+    if (!response.ok) throw new Error();
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    return [...doc.querySelectorAll('.devlog-card[data-tags]')];
+  }).catch(() => {
+    devlogCards = null;
+    return [];
+  });
+  return devlogCards;
+}
+
+function filterDevlog() {
+  const filter = document.querySelector('.devlog-filter');
+  if (!filter) return;
+  const cards = [...document.querySelectorAll('.devlog-card[data-tags]')];
+  const tags = [...new Set(cards.flatMap(tagsOf))];
+  const wanted = location.hash.slice(1).toLowerCase();
+  const chosen = tags.find(tag => tag.toLowerCase() === wanted);
+  for (const card of cards) card.hidden = Boolean(chosen) && !tagsOf(card).includes(chosen);
+  if (!filter.children.length) {
+    for (const tag of ['', ...tags]) {
+      const link = document.createElement('a');
+      link.href = '/devlog/' + (tag && '#' + tag);
+      link.dataset.siteLink = '';
+      link.dataset.tag = tag;
+      link.textContent = tag ? '#' + tag : 'All';
+      filter.append(link);
+    }
+    filter.hidden = false;
+  }
+  for (const link of filter.children) {
+    if (link.dataset.tag === (chosen || '')) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+async function fillGameDevlog() {
+  const section = document.querySelector('[data-devlog-tag]');
+  if (!section?.hidden) return;
+  const cards = (await loadDevlog()).filter(card => tagsOf(card).includes(section.dataset.devlogTag));
+  if (!cards.length || !section.hidden) return;
+  section.querySelector('.devlog-list').append(...cards.map(card => {
+    const copy = document.importNode(card, true);
+    const heading = document.createElement('h3');
+    const title = copy.querySelector('h2');
+    heading.append(...title.childNodes);
+    title.replaceWith(heading);
+    return copy;
+  }));
+  section.hidden = false;
+}
+
+function showDevlog() {
+  filterDevlog();
+  fillGameDevlog();
+}
+showDevlog();
+
 // Only replace site content. Moving the iframe would restart Unity.
 const pages = new Map();
 function rememberPage(doc, path) {
@@ -113,7 +176,11 @@ rememberPage(document, currentPath);
 let navigation = 0;
 async function navigate(url, push) {
   const id = ++navigation;
-  if (currentPath === url.pathname) return;
+  if (currentPath === url.pathname) {
+    if (push && url.href !== location.href) history.pushState(null, '', url);
+    showDevlog();
+    return;
+  }
   if (!pages.has(url.pathname)) {
     try {
       const response = await fetch(url);
@@ -136,17 +203,40 @@ async function navigate(url, push) {
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = page.description;
   syncButtons();
+  showDevlog();
   if (push) window.scrollTo(0, 0);
 }
 
 document.addEventListener('click', event => {
+  const copy = event.target.closest('[data-copy-trail]');
+  if (copy) {
+    const form = copy.form;
+    if (!form.reportValidity()) return;
+    const url = new URL(copy.dataset.copyTrail || form.action, location.href);
+    for (const [key, value] of new FormData(form)) {
+      if (value !== '') url.searchParams.set(key, value);
+    }
+    const result = form.querySelector('.trail-share-result');
+    const link = result.querySelector('a');
+    link.href = url.href;
+    link.textContent = url.href;
+    link.hidden = false;
+    const message = result.firstElementChild;
+    message.textContent = 'Copy this link. ';
+    navigator.clipboard?.writeText(url.href).then(() => {
+      if (link.href === url.href) message.textContent = 'Link copied. ';
+    }).catch(() => {});
+    return;
+  }
   const button = event.target.closest('[data-game]');
   if (button) return openGame(button);
   const link = event.target.closest('a[data-site-link], a.game-details, body.detail > header a');
-  if (!link || !player || event.defaultPrevented || event.button !== 0 ||
+  if (!link || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const url = new URL(link.href);
   if (url.origin !== location.origin) return;
+  // Without a game to keep running, only links within this page (a devlog filter) are handled here.
+  if (!player && url.pathname !== currentPath) return;
   event.preventDefault();
   navigate(url, true);
 });
