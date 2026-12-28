@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zen of the Woods — Sharp Geek Studio</title>
-  <link rel="stylesheet" href="../../index.css?v=25">
+  <link rel="stylesheet" href="../../index.css?v=26">
   <script src="../../player.js?v=12" defer></script>
 </head>
 <body class="detail">
@@ -15,10 +15,17 @@
     <p>Walk quiet trails, spot birds through your binoculars, and fill your backpack with the little things you find along the way. There are 99,999 unique trails to explore and share.</p>
     <button type="button" class="button" data-title="Zen of the Woods" data-game="play/?v=c8e0d62dc2de">Play in Browser</button>
     <div class="screens featured-capture" id="game">
-      <img src="../../images/web/woods-rocky-trail.webp" width="1100" height="907" alt="Sunlight and tall trees surrounding a rocky outcrop on Hazy Ascent Walk">
+      <img src="../../images/web/woods-pond.webp" width="1261" height="871" alt="Sunbeams falling across a pond and a wooden bench at the end of Sunlit Hollow Ramble">
     </div>
-    <h2 id="trail-numbers">What the trail number means</h2>
-    <p>Each trail number, from <strong>00001</strong> to <strong>99999</strong>, is a seed the game uses to generate a walk. In the same version of the game, the same number gives you the same route, terrain, distance, and things to find along the way.</p>
+    <div class="seed-heading">
+      <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 19 40 27v11L24 46 8 38V27ZM8 27l16 8 16-8M24 35v11"/>
+        <path d="M24 27V12M24 15C24 8 18 4 10 4c0 7 5 11 14 11ZM24 12c0-5 5-9 13-9 0 6-5 10-13 9Z"/>
+        <path stroke-width="3.2" d="M13 35.5v0M19 41.5v0M32 37.5v0"/>
+      </svg>
+      <h2 id="trail-numbers">What the trail number means</h2>
+    </div>
+    <p>Each trail number, from <strong>00001</strong> to <strong>99999</strong>, is a random seed the game uses to generate a walk. In the same version of the game, the same number gives you the same route, terrain, distance, and things to find along the way.</p>
     <p>Enter a number in the trail picker to return to a favorite walk, or give the number to a friend so they can explore it too. Try <strong>00001</strong> for Hazy Ascent Walk, the 1 km starting trail.</p>
     <form class="trail-share" action="/games/zen-of-the-woods/play/" method="get">
       <div class="trail-share-fields">
@@ -32,14 +39,48 @@
       </div>
       <p class="trail-share-result" role="status"><span></span><a hidden></a></p>
     </form>
+    <section class="suggested-trails" aria-labelledby="suggested-trails">
+      <h2 id="suggested-trails">Trails to try</h2>
+      <p>Four short walks to start with. Each opens in your browser, or you can enter its number in the game.</p>
+      <div class="suggested-trails-list">
+        <article>
+          <img loading="lazy" src="../../images/web/trail-00048.webp" width="880" height="608" alt="Sunbeams over a grassy woodland path">
+          <h3>Sunlit Hollow Ramble</h3>
+          <p class="trail-facts">Trail #00048 · 1 km · 1 bird · 1 find</p>
+          <p>Sunbeams light a grassy path through the hollow. It ends at a bench beside the pond at the top of this page.</p>
+          <a class="button" href="play/?trail=48&amp;v=1" aria-label="Walk Sunlit Hollow Ramble">Walk this trail</a>
+        </article>
+        <article>
+          <img loading="lazy" src="../../images/web/trail-01232.webp" width="880" height="608" alt="A bench at a lookout, facing rows of blue mountains">
+          <h3>Sunlit Ridge Stroll</h3>
+          <p class="trail-facts">Trail #01232 · 1 km · 1 bird · 3 finds</p>
+          <p>A stony path along a ridge, to a bench at a lookout with mountains fading into the distance.</p>
+          <a class="button" href="play/?trail=1232&amp;v=1" aria-label="Walk Sunlit Ridge Stroll">Walk this trail</a>
+        </article>
+        <article>
+          <img loading="lazy" src="../../images/web/trail-01605.webp" width="880" height="608" alt="A path winding through a meadow of wildflowers">
+          <h3>Sunlit Meadow Ramble</h3>
+          <p class="trail-facts">Trail #01605 · 1 km · 2 birds · 1 find</p>
+          <p>A pale path winds among poppies, cornflowers and daisies, with tall trees around the edges.</p>
+          <a class="button" href="play/?trail=1605&amp;v=1" aria-label="Walk Sunlit Meadow Ramble">Walk this trail</a>
+        </article>
+        <article>
+          <img loading="lazy" src="../../images/web/trail-00033.webp" width="880" height="608" alt="A narrow path through ferns under tall dark firs">
+          <h3>Sunlit Pinewood Ramble</h3>
+          <p class="trail-facts">Trail #00033 · 1 km · 2 birds · 3 finds</p>
+          <p>Deep shade under tall old firs, with ferns crowding both sides of a narrow path.</p>
+          <a class="button" href="play/?trail=33&amp;v=1" aria-label="Walk Sunlit Pinewood Ramble">Walk this trail</a>
+        </article>
+      </div>
+    </section>
     <div class="screens capture-pair">
-      <img loading="lazy" src="../../images/web/woods-trail-picker.webp" width="720" height="886" alt="The trail picker with numbered trails and short, medium, and long random walks">
-      <img loading="lazy" src="../../images/web/woods-how-to-play.webp" width="720" height="877" alt="The How to Play guide explaining walking and the trail arrow">
+      <img loading="lazy" src="../../images/web/woods-choose-trail.webp" width="692" height="870" alt="The Choose a trail page, with numbered trails and short, medium, and long random walks">
+      <img loading="lazy" src="../../images/web/woods-guide-book.webp" width="692" height="870" alt="The How to Play book, with a pen sketch of the trail arrow">
     </div>
     <div class="screens">
-      <img src="../../images/web/02-trailhead.webp" width="550" height="1195" alt="A wooden sign at the start of Hazy Ascent Walk">
-      <img src="../../images/web/04-godrays.webp" width="550" height="1195" alt="Sunbeams crossing the path on Fair Forest Stroll">
-      <img src="../../images/web/03-rain.webp" width="550" height="1195" alt="Rain falling at the entrance to Rainy Ascent Stroll">
+      <img src="../../images/web/woods-trailhead.webp" width="692" height="1498" alt="A wooden sign at the start of Sunlit Hollow Ramble">
+      <img src="../../images/web/woods-grove.webp" width="692" height="1498" alt="Dappled light on the path through the beeches of Sunlit Grove Stroll">
+      <img src="../../images/web/woods-rain.webp" width="692" height="1498" alt="Rain falling on the path along Rainy Ascent Stroll">
       <img src="../../images/web/05-mushroom.webp" width="550" height="1195" alt="A porcini mushroom found on the forest floor">
     </div>
     <section class="field-guide" aria-labelledby="field-guide">
@@ -92,7 +133,7 @@
     </section>
     <h2>Your walks</h2>
     <p>Revisit your photos, see which birds you’ve spotted, and check your times on each trail. The game saves your progress on your device and works offline.</p>
-    <h2>Artist’s statement</h2>
+    <h2>Developer’s statement</h2>
     <p>Zen of the Woods evokes an almost liminal sense of openness, a feeling of being alone in a vast, quietly living world, somewhere beyond the usual boundaries of time and obligation. There is a gentle sense of wonder, solitude, and freedom.</p>
     <section class="whats-new">
       <h2>What’s new</h2>

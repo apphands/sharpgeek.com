@@ -515,3 +515,17 @@ body:has(.game-window.expanded) { overflow: hidden; }
   .field-guide article:last-child { padding-bottom: 0; }
   .field-guide article + article { border-left: 0; border-top: 1px solid #0c140a8c; }
 }
+
+/* Suggested trails, under the trail number form. */
+.seed-heading { display: flex; align-items: center; gap: .9rem; margin-top: 2rem; }
+.seed-heading svg { flex: none; color: #c4d9ae; }
+.detail .seed-heading h2 { margin: 0; }
+.suggested-trails-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 1.5rem; }
+.suggested-trails article { display: flex; flex-direction: column; align-items: flex-start; }
+.suggested-trails img { width: 100%; border-radius: .8rem; box-shadow: 0 0 0 1px #ffffff24, 0 10px 24px #0005; }
+.suggested-trails h3 { margin: 1rem 0 0; font: normal 1.5rem/1.2 Georgia, serif; color: var(--paper); }
+.suggested-trails article p { margin: .5rem 0 0; font-size: 1rem; }
+.suggested-trails .trail-facts { margin-top: .25rem; color: #c4d9ae; font-size: .9rem; }
+.suggested-trails .button { margin-top: auto; }
+.suggested-trails article p:last-of-type { margin-bottom: 1rem; }
+@media (max-width: 560px) { .suggested-trails-list { grid-template-columns: minmax(0, 1fr); } }
