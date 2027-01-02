@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A walk might turn up just one mushroom. Why load every stone and mushroom in the woods before you set out?">
+  <title>What fits in a backpack? — Sharp Geek Studio</title>
+  <link rel="stylesheet" href="/index.css?v=26">
+  <script src="/player.js?v=12" defer></script>
+</head>
+<body class="devlog devlog-post">
+  <header class="devlog-header">
+    <nav aria-label="Site">
+      <a href="/" data-site-link>← Sharp Geek Studio</a>
+      <a href="/devlog/" data-site-link>Devlog</a>
+    </nav>
+  </header>
+  <main>
+    <article class="devlog-article">
+      <p class="devlog-meta"><a href="/devlog/#ZenOfTheWoods" data-site-link>#ZenOfTheWoods</a> <span aria-hidden="true">·</span> <time datetime="2027-01-02">January 2, 2027</time></p>
+      <h1>What fits in a backpack?</h1>
+      <p class="devlog-author">By Randy Edmonds</p>
+      <figure class="devlog-figure">
+        <img src="/images/web/guide-sketch.webp" width="720" height="296" alt="Pen sketch of mushrooms, a stone and a backpack">
+        <figcaption>A sketch from the field guide in Zen of the Woods.</figcaption>
+      </figure>
+      <p>Sunlit Hollow Ramble is a one-kilometer walk with one find along the way. Until now, when you set out on that little walk, the game loaded models for all the different mushrooms and stones you could find on any of the 99,999 trails.</p>
+      <p>The trail number already tells me what you’ll find. So now I use it to pack for the walk. The game loads those models at the trailhead and keeps them handy until you leave. That way, when a glint catches your eye, the game doesn’t have to stop and load the thing that’s glinting.</p>
+      <p>The trees presented a different problem. Even on a short walk, you need a whole forest. Loading all those shapes and textures at once took a big chunk of temporary memory. The browser could keep that space long after the game was done with it.</p>
+      <p>For this web build, I split 900 textures and 3D shapes into 17 batches. Each batch can use the space the last one left behind. The aim is to leave more room on devices where memory is tight, right at the moment you’re waiting for the trail to appear.</p>
+      <p>Along with a few other changes, that brought the game’s memory allocation down from about 510 MB to 320 MB after switching trails in a Mac browser test. That’s the space the game sets aside while you play. You still download the whole woods, mushrooms and all.</p>
+      <p><a href="/games/zen-of-the-woods/play/?trail=48&amp;v=1">Walk Sunlit Hollow Ramble</a> and see what’s waiting beside the path.</p>
+      <button class="button" type="button" data-title="Zen of the Woods" data-game="/games/zen-of-the-woods/play/?v=4213e246865e">Play in Browser</button>
+    </article>
+  </main>
+  <footer>
+    <span>© Sharp Geek Studio, LLC</span>
+    <a href="/privacy-policy.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>
