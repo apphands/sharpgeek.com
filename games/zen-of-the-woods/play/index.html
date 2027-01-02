@@ -65,10 +65,18 @@
       }
 
       var buildUrl = "Build";
+      // Phones can't read the computers' DXT textures (Unity would unpack them all, and Safari runs out of memory):
+      // they get the data with ASTC ones. Everything else is the same file for both.
+      var probe = document.createElement("canvas").getContext("webgl2");
+      var desktopTextures = probe && probe.getExtension("WEBGL_compressed_texture_s3tc");
+      if (probe) { var lose = probe.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); }
+      var gameData = desktopTextures
+        ? { name: "ZenOfTheWoodsWeb.data", version: "4f457c1adaf2" }
+        : { name: "ZenOfTheWoodsWebPhones.data", version: "81327c2fc94d" };
       var loaderUrl = buildUrl + "/ZenOfTheWoodsWeb.loader.js?v=6adf3db70758";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/ZenOfTheWoodsWeb.data",
+        dataUrl: buildUrl + "/" + gameData.name,
         frameworkUrl: buildUrl + "/ZenOfTheWoodsWeb.framework.js?v=eeab17f01cd2",
         codeUrl: buildUrl + "/ZenOfTheWoodsWeb.wasm?v=efe13a8f6ad8",
         streamingAssetsUrl: "StreamingAssets",
@@ -116,9 +124,8 @@
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+        // Three pixels a point would cost a phone over twice the memory and work of two.
+        config.devicePixelRatio = Math.min(window.devicePixelRatio, 2);
 
 
       }
@@ -135,7 +142,7 @@
         let completed = 0;
         try {
           const parts = await Promise.all([0, 1, 2, 3].map(async i => {
-            const response = await fetch(config.dataUrl + "." + i + "?v=4f457c1adaf2");
+            const response = await fetch(config.dataUrl + "." + i + "?v=" + gameData.version);
             if (!response.ok) throw new Error("Game download failed: " + response.status);
             const part = await response.blob();
             progressBarFull.style.width = (++completed * 18) + "%";
